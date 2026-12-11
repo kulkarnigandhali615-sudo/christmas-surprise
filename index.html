@@ -1,186 +1,425 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>Christmas Surprise 🎄</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>December, For You.</title>
 
 <style>
 * {
   box-sizing: border-box;
 }
 
+:root {
+  --green: #10251e;
+  --cream: #eee8d9;
+  --gold: #c8aa75;
+  --red: #813c39;
+  --muted: #a9afa4;
+}
+
 body {
   margin: 0;
+  background: var(--green);
+  color: var(--cream);
   font-family: Georgia, serif;
-  background: #102d25;
-  color: #fff5df;
-  text-align: center;
+  overflow-x: hidden;
 }
 
-.screen {
-  min-height: 100vh;
+.snow {
+  position: fixed;
+  top: -20px;
+  color: #fff;
+  opacity: .6;
+  pointer-events: none;
+  z-index: 5;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh);
+  }
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  padding: 25px 8%;
+  border-bottom: 1px solid #ffffff17;
+  font-size: 12px;
+  letter-spacing: 3px;
+  color: var(--gold);
+}
+
+.hero {
+  min-height: 90vh;
   display: flex;
   flex-direction: column;
-  justify-content: center;
   align-items: center;
-  padding: 35px 20px;
+  justify-content: center;
+  text-align: center;
+  padding: 60px 20px;
+  position: relative;
 }
 
-.hidden {
-  display: none !important;
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--gold);
 }
 
 h1 {
-  color: #e8c77e;
-  font-size: 38px;
+  font-size: clamp(43px, 8vw, 85px);
+  font-weight: normal;
+  line-height: 1.1;
+  margin: 25px 0;
 }
 
-p {
-  font-size: 19px;
-  line-height: 1.7;
-  max-width: 600px;
+h1 span {
+  color: var(--gold);
+  font-style: italic;
 }
 
-button {
-  background: #a93632;
-  color: white;
-  border: none;
-  padding: 15px 28px;
-  border-radius: 30px;
-  font-size: 16px;
+.intro {
+  max-width: 440px;
+  line-height: 1.9;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.tree-area {
+  position: relative;
+  width: 290px;
+  height: 410px;
+  margin: 30px auto 10px;
+}
+
+.tree {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 135px solid transparent;
+  border-right: 135px solid transparent;
+  border-bottom: 330px solid #28503d;
+  filter: drop-shadow(0 0 20px #c7a96b22);
+}
+
+.tree::before {
+  content: "";
+  position: absolute;
+  top: 75px;
+  left: -105px;
+  border-left: 105px solid transparent;
+  border-right: 105px solid transparent;
+  border-bottom: 260px solid #193c2c;
+}
+
+.trunk {
+  position: absolute;
+  width: 42px;
+  height: 65px;
+  background: #67452f;
+  bottom: 10px;
+  left: 124px;
+}
+
+.star {
+  position: absolute;
+  top: 2px;
+  left: 126px;
+  color: #e9cb83;
+  font-size: 36px;
+  z-index: 2;
+  text-shadow: 0 0 18px #e9cb83;
+}
+
+.ornament {
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  z-index: 3;
+  box-shadow: 0 0 12px currentColor;
+}
+
+.o1 { top: 110px; left: 130px; background: #bd8b55; }
+.o2 { top: 165px; left: 70px; background: #a84d47; }
+.o3 { top: 185px; left: 190px; background: #e4c78a; }
+.o4 { top: 230px; left: 115px; background: #a84d47; }
+.o5 { top: 275px; left: 185px; background: #bd8b55; }
+.o6 { top: 285px; left: 65px; background: #e4c78a; }
+.o7 { top: 225px; left: 210px; background: #a84d47; }
+.o8 { top: 140px; left: 185px; background: #a84d47; }
+
+.lights {
+  position: absolute;
+  inset: 90px 35px 65px;
+  border-left: 1px solid #e5c77a88;
+  border-radius: 50%;
+  transform: rotate(-25deg);
+  width: 210px;
+  z-index: 2;
+  opacity: .8;
+}
+
+.present {
+  position: absolute;
+  bottom: 0;
+  width: 65px;
+  height: 48px;
+  background: #823d38;
+  left: 35px;
+}
+
+.present::before {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 100%;
+  background: #d1ae72;
+  left: 27px;
+}
+
+.present.two {
+  left: 180px;
+  bottom: 4px;
+  background: #c0a16d;
+  width: 75px;
+  height: 55px;
+}
+
+.present.two::before {
+  background: #823d38;
+  left: 32px;
+}
+
+.cta {
+  border: 1px solid var(--gold);
+  padding: 15px 32px;
+  background: transparent;
+  color: var(--cream);
+  font-family: Georgia, serif;
+  letter-spacing: 2px;
   cursor: pointer;
-  margin-top: 25px;
+  transition: .3s;
+  margin-top: 20px;
 }
 
-button:hover {
-  background: #c44b43;
-  transform: scale(1.05);
+.cta:hover {
+  background: var(--gold);
+  color: var(--green);
+}
+
+.section {
+  padding: 90px 20px;
+  text-align: center;
+  border-top: 1px solid #ffffff17;
+}
+
+.section h2 {
+  font-size: 38px;
+  font-weight: normal;
+  color: var(--gold);
+}
+
+.message {
+  display: none;
+  max-width: 540px;
+  margin: 35px auto;
+  padding: 30px;
+  border: 1px solid #c8aa7555;
+  line-height: 2;
+  color: var(--cream);
+  animation: appear .6s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .gallery {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 15px;
-  max-width: 650px;
-  width: 100%;
-  margin-top: 25px;
+  grid-template-columns: repeat(2, minmax(0, 260px));
+  justify-content: center;
+  gap: 18px;
+  margin: 40px auto;
 }
 
 .gallery img {
   width: 100%;
-  height: 200px;
+  height: 220px;
   object-fit: cover;
-  border-radius: 12px;
-  border: 2px solid #e8c77e;
+  border: 1px solid #c8aa7566;
+  padding: 5px;
+  background: #19382b;
+}
+
+.caption {
+  font-size: 13px;
+  color: var(--muted);
+  letter-spacing: 1px;
+}
+
+footer {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--gold);
+  font-size: 12px;
+  letter-spacing: 2px;
+  border-top: 1px solid #ffffff17;
 }
 
 @media(max-width: 500px) {
-  h1 {
-    font-size: 29px;
-  }
-
-  .gallery img {
-    height: 145px;
-  }
+  nav { padding: 20px; font-size: 10px; }
+  .tree-area { transform: scale(.9); margin: 5px auto; }
+  .gallery { gap: 10px; }
+  .gallery img { height: 150px; }
 }
 </style>
 </head>
 
 <body>
 
-<!-- SCREEN 1 -->
+<nav>
+  <span>DECEMBER '26</span>
+  <span>A LITTLE SURPRISE</span>
+</nav>
 
-<div id="welcome" class="screen">
+<section class="hero">
 
-  <h1>OPEN YOUR GIFT 🎁</h1>
+  <div class="eyebrow">A little Christmas magic</div>
 
-  <p>
-    Look what one unemployed person created
-    to test your intelligence.
+  <h1>It's the most<br>
+  <span>wonderful time.</span></h1>
+
+  <p class="intro">
+    A little corner of the internet, made just for you.
+    No big occasion. Just Christmas.
   </p>
 
-  <p>
-    Now open your gift, kiddooooo 😭
-  </p>
+  <div class="tree-area">
 
-  <button onclick="openGift()">
-    OPEN IT ALREADY 🙄
-  </button>
+    <div class="star">✦</div>
 
-</div>
+    <div class="tree"></div>
+    <div class="lights"></div>
 
+    <div class="ornament o1"></div>
+    <div class="ornament o2"></div>
+    <div class="ornament o3"></div>
+    <div class="ornament o4"></div>
+    <div class="ornament o5"></div>
+    <div class="ornament o6"></div>
+    <div class="ornament o7"></div>
+    <div class="ornament o8"></div>
 
-<!-- SCREEN 2 -->
+    <div class="trunk"></div>
 
-<div id="blessing" class="screen hidden">
-
-  <h1>WELL WELL WELL...</h1>
-
-  <p>
-    WOWWW! You've been selected to receive
-    a blessing from ME on the occasion of Christmas.
-  </p>
-
-  <p>
-    YEAHHH, YOU'RE SO LUCKY I SEE 😭
-  </p>
-
-  <p>
-    Not everyone gets this privilege, you know.
-  </p>
-
-  <p>
-    NVM. HAPPY CHRISTMAS, KIDDOOO! 🎄
-  </p>
-
-  <button onclick="showPhotos()">
-    NEXT ➜
-  </button>
-
-</div>
-
-
-<!-- SCREEN 3 -->
-
-<div id="photos" class="screen hidden">
-
-  <h1>THE EVIDENCE 📸</h1>
-
-  <p>Some random pictures because why not.</p>
-
-  <div class="gallery">
-
-    <img src="https://media.makeameme.org/created/give-me-5baab1.jpg?utm_source=chatgpt.com" alt="Photo 1">
-
-    <img src="https://memezila.com/wp-content/Merry-christmas-everyone-cat-meme-8488.png?utm_source=chatgpt.com" alt="Photo 2">
-
-    <img src="https://veryfunnypics.eu/wp-content/uploads/2016/12/funny-pictures-cat-sings-jingle-bells.jpg?utm_source=chatgpt.com" alt="Photo 3">
-
-    <img src="https://crusadernews.com/wp-content/uploads/2018/12/christmas-tree-o-christmas-tree-your-ornaments-are-history-funny-merry-memes.png?utm_source=chatgpt.com" alt="Photo 4">
+    <div class="present"></div>
+    <div class="present two"></div>
 
   </div>
 
-  <h2>THAT'S IT. YOU CAN LEAVE NOW. 🫡</h2>
+  <p class="caption">THE TREE IS DECORATED. YOUR TURN TO OPEN SOMETHING.</p>
 
-  <p>Hope you have a great Christmas!! 🎄</p>
+  <button class="cta" onclick="reveal()">
+    OPEN YOUR GIFT →
+  </button>
 
-  <p>Made by one unemployed genius. Byeee.</p>
+</section>
 
-</div>
+
+<section class="section" id="gift">
+
+  <div class="eyebrow">A message, unfortunately</div>
+
+  <h2>Well, well, well.</h2>
+
+  <p class="intro">
+    You've been selected to receive a blessing from ME
+    this Christmas. Consider yourself lucky.
+  </p>
+
+  <button class="cta" onclick="showMessage()">
+    READ YOUR BLESSING
+  </button>
+
+  <div class="message" id="message">
+    WOWWW! Not everyone gets this privilege, you know. 😭
+    <br><br>
+    Anyway, I hope your Christmas is filled with happiness,
+    good memories and everything you've been wishing for.
+    <br><br>
+    HAPPY CHRISTMAS, KIDDOOO! 🎄
+    <br><br>
+    Now send me money. 💸
+  </div>
+
+</section>
+
+
+<section class="section">
+
+  <div class="eyebrow">A collection of nonsense</div>
+
+  <h2>The evidence.</h2>
+
+  <p class="intro">
+    Some random pictures. Don't ask questions.
+  </p>
+
+  <div class="gallery">
+
+    <img src="https://media.makeameme.org/created/give-me-5baab1.jpg?utm_source=chatgpt.com" alt="Money meme">
+
+    <img src="https://memezila.com/wp-content/Merry-christmas-everyone-cat-meme-8488.png?utm_source=chatgpt.com" alt="Christmas meme">
+
+    <img src="https://veryfunnypics.eu/wp-content/uploads/2016/12/funny-pictures-cat-sings-jingle-bells.jpg?utm_source=chatgpt.com" alt="Christmas cat">
+
+    <img src="https://crusadernews.com/wp-content/uploads/2018/12/christmas-tree-o-christmas-tree-your-ornaments-are-history-funny-merry-memes.png?utm_source=chatgpt.com" alt="Christmas tree meme">
+
+  </div>
+
+  <p class="caption">
+    THAT'S IT. YOU CAN LEAVE NOW. 🫡
+  </p>
+
+</section>
+
+
+<footer>
+  MADE WITH QUESTIONABLE AMOUNTS OF EFFORT · 2026
+</footer>
 
 
 <script>
-
-function openGift() {
-  document.getElementById("welcome").classList.add("hidden");
-  document.getElementById("blessing").classList.remove("hidden");
+function reveal() {
+  document.getElementById("gift").scrollIntoView({
+    behavior: "smooth"
+  });
 }
 
-function showPhotos() {
-  document.getElementById("blessing").classList.add("hidden");
-  document.getElementById("photos").classList.remove("hidden");
+function showMessage() {
+  const msg = document.getElementById("message");
+  msg.style.display = "block";
 }
 
+for (let i = 0; i < 22; i++) {
+  const snow = document.createElement("div");
+  snow.className = "snow";
+  snow.innerHTML = "✦";
+  snow.style.left = Math.random() * 100 + "vw";
+  snow.style.animationDuration = (5 + Math.random() * 9) + "s";
+  snow.style.animationDelay = Math.random() * 8 + "s";
+  snow.style.fontSize = (5 + Math.random() * 8) + "px";
+  document.body.appendChild(snow);
+}
 </script>
 
 </body>
