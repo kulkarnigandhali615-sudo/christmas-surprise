@@ -1,0 +1,187 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Christmas Surprise 🎄</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Georgia, serif;
+  background: #102d25;
+  color: #fff5df;
+  text-align: center;
+}
+
+.screen {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 35px 20px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+h1 {
+  color: #e8c77e;
+  font-size: 38px;
+}
+
+p {
+  font-size: 19px;
+  line-height: 1.7;
+  max-width: 600px;
+}
+
+button {
+  background: #a93632;
+  color: white;
+  border: none;
+  padding: 15px 28px;
+  border-radius: 30px;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 25px;
+}
+
+button:hover {
+  background: #c44b43;
+  transform: scale(1.05);
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  max-width: 650px;
+  width: 100%;
+  margin-top: 25px;
+}
+
+.gallery img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 2px solid #e8c77e;
+}
+
+@media(max-width: 500px) {
+  h1 {
+    font-size: 29px;
+  }
+
+  .gallery img {
+    height: 145px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- SCREEN 1 -->
+
+<div id="welcome" class="screen">
+
+  <h1>OPEN YOUR GIFT 🎁</h1>
+
+  <p>
+    Look what one unemployed person created
+    to test your intelligence.
+  </p>
+
+  <p>
+    Now open your gift, kiddooooo 😭
+  </p>
+
+  <button onclick="openGift()">
+    OPEN IT ALREADY 🙄
+  </button>
+
+</div>
+
+
+<!-- SCREEN 2 -->
+
+<div id="blessing" class="screen hidden">
+
+  <h1>WELL WELL WELL...</h1>
+
+  <p>
+    WOWWW! You've been selected to receive
+    a blessing from ME on the occasion of Christmas.
+  </p>
+
+  <p>
+    YEAHHH, YOU'RE SO LUCKY I SEE 😭
+  </p>
+
+  <p>
+    Not everyone gets this privilege, you know.
+  </p>
+
+  <p>
+    NVM. HAPPY CHRISTMAS, KIDDOOO! 🎄
+  </p>
+
+  <button onclick="showPhotos()">
+    NEXT ➜
+  </button>
+
+</div>
+
+
+<!-- SCREEN 3 -->
+
+<div id="photos" class="screen hidden">
+
+  <h1>THE EVIDENCE 📸</h1>
+
+  <p>Some random pictures because why not.</p>
+
+  <div class="gallery">
+
+    <img src="https://media.makeameme.org/created/give-me-5baab1.jpg?utm_source=chatgpt.com" alt="Photo 1">
+
+    <img src="https://memezila.com/wp-content/Merry-christmas-everyone-cat-meme-8488.png?utm_source=chatgpt.com" alt="Photo 2">
+
+    <img src="https://veryfunnypics.eu/wp-content/uploads/2016/12/funny-pictures-cat-sings-jingle-bells.jpg?utm_source=chatgpt.com" alt="Photo 3">
+
+    <img src="https://crusadernews.com/wp-content/uploads/2018/12/christmas-tree-o-christmas-tree-your-ornaments-are-history-funny-merry-memes.png?utm_source=chatgpt.com" alt="Photo 4">
+
+  </div>
+
+  <h2>THAT'S IT. YOU CAN LEAVE NOW. 🫡</h2>
+
+  <p>Hope you have a great Christmas!! 🎄</p>
+
+  <p>Made by one unemployed genius. Byeee.</p>
+
+</div>
+
+
+<script>
+
+function openGift() {
+  document.getElementById("welcome").classList.add("hidden");
+  document.getElementById("blessing").classList.remove("hidden");
+}
+
+function showPhotos() {
+  document.getElementById("blessing").classList.add("hidden");
+  document.getElementById("photos").classList.remove("hidden");
+}
+
+</script>
+
+</body>
+</html>
