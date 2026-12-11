@@ -4,34 +4,191 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>December, For You.</title>
+<title>A Little Christmas Surprise 🎄</title>
 
 <style>
 * {
+  margin: 0;
+  padding: 0;
   box-sizing: border-box;
 }
 
-:root {
-  --green: #10251e;
-  --cream: #eee8d9;
-  --gold: #c8aa75;
-  --red: #813c39;
-  --muted: #a9afa4;
+body {
+  background: #10251f;
+  color: #f3ead7;
+  font-family: Georgia, serif;
+  min-height: 100vh;
+  overflow-x: hidden;
 }
 
-body {
-  margin: 0;
-  background: var(--green);
-  color: var(--cream);
-  font-family: Georgia, serif;
-  overflow-x: hidden;
+.screen {
+  display: none;
+  min-height: 100vh;
+  width: 100%;
+  padding: 45px 20px;
+  text-align: center;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  position: relative;
+  animation: appear 0.7s ease;
+}
+
+.screen.active {
+  display: flex;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.small {
+  color: #c6a66b;
+  letter-spacing: 4px;
+  font-size: 11px;
+  margin-bottom: 22px;
+}
+
+h1 {
+  font-size: clamp(35px, 7vw, 65px);
+  font-weight: normal;
+  color: #e8d4a7;
+  margin-bottom: 20px;
+}
+
+p {
+  line-height: 1.9;
+  font-size: 15px;
+  color: #d5d0c1;
+  max-width: 480px;
+}
+
+button {
+  margin-top: 32px;
+  padding: 14px 27px;
+  background: #8b3937;
+  border: 1px solid #c6a66b;
+  color: #fff5e5;
+  letter-spacing: 2px;
+  font-size: 11px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #a34b45;
+  transform: translateY(-3px);
+}
+
+/* CHRISTMAS TREE */
+
+.tree {
+  position: relative;
+  width: 180px;
+  height: 230px;
+  margin: 20px auto 30px;
+}
+
+.branch {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: solid transparent;
+  border-right: solid transparent;
+  border-bottom: solid #315b43;
+}
+
+.b1 {
+  top: 0;
+  border-left-width: 35px;
+  border-right-width: 35px;
+  border-bottom-width: 75px;
+}
+
+.b2 {
+  top: 45px;
+  border-left-width: 60px;
+  border-right-width: 60px;
+  border-bottom-width: 90px;
+}
+
+.b3 {
+  top: 100px;
+  border-left-width: 85px;
+  border-right-width: 85px;
+  border-bottom-width: 100px;
+}
+
+.trunk {
+  position: absolute;
+  background: #79533b;
+  width: 24px;
+  height: 35px;
+  left: 78px;
+  bottom: 0;
+}
+
+.star {
+  position: absolute;
+  top: -23px;
+  left: 75px;
+  color: #e9c76e;
+  font-size: 32px;
+}
+
+.ornament {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #b85d4d;
+  box-shadow: 0 0 9px #e6b96d;
+}
+
+.o1 { top: 75px; left: 55px; }
+.o2 { top: 110px; left: 110px; background: #e1c47b; }
+.o3 { top: 145px; left: 35px; }
+.o4 { top: 165px; left: 125px; background: #e1c47b; }
+.o5 { top: 130px; left: 80px; }
+
+.present {
+  font-size: 25px;
+  margin: 10px;
+}
+
+/* GALLERY */
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  width: min(500px, 100%);
+  margin-top: 30px;
+}
+
+.gallery img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border: 1px solid #92794f;
+  background: #243a30;
+}
+
+footer {
+  color: #9e9a86;
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-top: 40px;
 }
 
 .snow {
   position: fixed;
   top: -20px;
-  color: #fff;
-  opacity: .6;
+  color: white;
+  opacity: 0.65;
   pointer-events: none;
   z-index: 5;
   animation: fall linear infinite;
@@ -39,385 +196,144 @@ body {
 
 @keyframes fall {
   to {
-    transform: translateY(110vh);
+    transform: translateY(110vh) rotate(360deg);
   }
 }
 
-nav {
-  display: flex;
-  justify-content: space-between;
-  padding: 25px 8%;
-  border-bottom: 1px solid #ffffff17;
-  font-size: 12px;
-  letter-spacing: 3px;
-  color: var(--gold);
-}
-
-.hero {
-  min-height: 90vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 60px 20px;
-  position: relative;
-}
-
-.eyebrow {
-  font-size: 11px;
-  letter-spacing: 5px;
-  text-transform: uppercase;
-  color: var(--gold);
-}
-
-h1 {
-  font-size: clamp(43px, 8vw, 85px);
-  font-weight: normal;
-  line-height: 1.1;
-  margin: 25px 0;
-}
-
-h1 span {
-  color: var(--gold);
-  font-style: italic;
-}
-
-.intro {
-  max-width: 440px;
-  line-height: 1.9;
-  color: var(--muted);
-  font-size: 15px;
-}
-
-.tree-area {
-  position: relative;
-  width: 290px;
-  height: 410px;
-  margin: 30px auto 10px;
-}
-
-.tree {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 0;
-  height: 0;
-  border-left: 135px solid transparent;
-  border-right: 135px solid transparent;
-  border-bottom: 330px solid #28503d;
-  filter: drop-shadow(0 0 20px #c7a96b22);
-}
-
-.tree::before {
-  content: "";
-  position: absolute;
-  top: 75px;
-  left: -105px;
-  border-left: 105px solid transparent;
-  border-right: 105px solid transparent;
-  border-bottom: 260px solid #193c2c;
-}
-
-.trunk {
-  position: absolute;
-  width: 42px;
-  height: 65px;
-  background: #67452f;
-  bottom: 10px;
-  left: 124px;
-}
-
-.star {
-  position: absolute;
-  top: 2px;
-  left: 126px;
-  color: #e9cb83;
-  font-size: 36px;
-  z-index: 2;
-  text-shadow: 0 0 18px #e9cb83;
-}
-
-.ornament {
-  position: absolute;
-  width: 13px;
-  height: 13px;
-  border-radius: 50%;
-  z-index: 3;
-  box-shadow: 0 0 12px currentColor;
-}
-
-.o1 { top: 110px; left: 130px; background: #bd8b55; }
-.o2 { top: 165px; left: 70px; background: #a84d47; }
-.o3 { top: 185px; left: 190px; background: #e4c78a; }
-.o4 { top: 230px; left: 115px; background: #a84d47; }
-.o5 { top: 275px; left: 185px; background: #bd8b55; }
-.o6 { top: 285px; left: 65px; background: #e4c78a; }
-.o7 { top: 225px; left: 210px; background: #a84d47; }
-.o8 { top: 140px; left: 185px; background: #a84d47; }
-
-.lights {
-  position: absolute;
-  inset: 90px 35px 65px;
-  border-left: 1px solid #e5c77a88;
-  border-radius: 50%;
-  transform: rotate(-25deg);
-  width: 210px;
-  z-index: 2;
-  opacity: .8;
-}
-
-.present {
-  position: absolute;
-  bottom: 0;
-  width: 65px;
-  height: 48px;
-  background: #823d38;
-  left: 35px;
-}
-
-.present::before {
-  content: "";
-  position: absolute;
-  width: 12px;
-  height: 100%;
-  background: #d1ae72;
-  left: 27px;
-}
-
-.present.two {
-  left: 180px;
-  bottom: 4px;
-  background: #c0a16d;
-  width: 75px;
-  height: 55px;
-}
-
-.present.two::before {
-  background: #823d38;
-  left: 32px;
-}
-
-.cta {
-  border: 1px solid var(--gold);
-  padding: 15px 32px;
-  background: transparent;
-  color: var(--cream);
-  font-family: Georgia, serif;
-  letter-spacing: 2px;
-  cursor: pointer;
-  transition: .3s;
-  margin-top: 20px;
-}
-
-.cta:hover {
-  background: var(--gold);
-  color: var(--green);
-}
-
-.section {
-  padding: 90px 20px;
-  text-align: center;
-  border-top: 1px solid #ffffff17;
-}
-
-.section h2 {
-  font-size: 38px;
-  font-weight: normal;
-  color: var(--gold);
-}
-
-.message {
-  display: none;
-  max-width: 540px;
-  margin: 35px auto;
-  padding: 30px;
-  border: 1px solid #c8aa7555;
-  line-height: 2;
-  color: var(--cream);
-  animation: appear .6s ease;
-}
-
-@keyframes appear {
-  from { opacity: 0; transform: translateY(12px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.gallery {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 260px));
-  justify-content: center;
-  gap: 18px;
-  margin: 40px auto;
-}
-
-.gallery img {
-  width: 100%;
-  height: 220px;
-  object-fit: cover;
-  border: 1px solid #c8aa7566;
-  padding: 5px;
-  background: #19382b;
-}
-
-.caption {
-  font-size: 13px;
-  color: var(--muted);
-  letter-spacing: 1px;
-}
-
-footer {
-  text-align: center;
-  padding: 40px 20px;
-  color: var(--gold);
-  font-size: 12px;
-  letter-spacing: 2px;
-  border-top: 1px solid #ffffff17;
-}
-
-@media(max-width: 500px) {
-  nav { padding: 20px; font-size: 10px; }
-  .tree-area { transform: scale(.9); margin: 5px auto; }
-  .gallery { gap: 10px; }
-  .gallery img { height: 150px; }
+@media(max-width: 450px) {
+  .gallery img { height: 135px; }
 }
 </style>
 </head>
 
 <body>
 
-<nav>
-  <span>DECEMBER '26</span>
-  <span>A LITTLE SURPRISE</span>
-</nav>
+<!-- SCREEN 1 -->
 
-<section class="hero">
+<section class="screen active" id="screen1">
 
-  <div class="eyebrow">A little Christmas magic</div>
+  <div class="small">A LITTLE CHRISTMAS SURPRISE</div>
 
-  <h1>It's the most<br>
-  <span>wonderful time.</span></h1>
-
-  <p class="intro">
-    A little corner of the internet, made just for you.
-    No big occasion. Just Christmas.
-  </p>
-
-  <div class="tree-area">
-
-    <div class="star">✦</div>
-
-    <div class="tree"></div>
-    <div class="lights"></div>
-
+  <div class="tree">
+    <div class="star">★</div>
+    <div class="branch b1"></div>
+    <div class="branch b2"></div>
+    <div class="branch b3"></div>
+    <div class="trunk"></div>
     <div class="ornament o1"></div>
     <div class="ornament o2"></div>
     <div class="ornament o3"></div>
     <div class="ornament o4"></div>
     <div class="ornament o5"></div>
-    <div class="ornament o6"></div>
-    <div class="ornament o7"></div>
-    <div class="ornament o8"></div>
-
-    <div class="trunk"></div>
-
-    <div class="present"></div>
-    <div class="present two"></div>
-
   </div>
 
-  <p class="caption">THE TREE IS DECORATED. YOUR TURN TO OPEN SOMETHING.</p>
+  <h1>It's the most<br>wonderful time.</h1>
 
-  <button class="cta" onclick="reveal()">
-    OPEN YOUR GIFT →
-  </button>
+  <p>
+    Look what one unemployed person created<br>
+    to test your intelligence.
+  </p>
 
+  <div class="present">🎁</div>
+
+  <button onclick="showScreen(2)">OPEN YOUR GIFT →</button>
+
+  <footer>DECEMBER · A LITTLE BIT OF CHAOS</footer>
 </section>
 
 
-<section class="section" id="gift">
+<!-- SCREEN 2 -->
 
-  <div class="eyebrow">A message, unfortunately</div>
+<section class="screen" id="screen2">
 
-  <h2>Well, well, well.</h2>
+  <div class="small">A VERY IMPORTANT ANNOUNCEMENT</div>
 
-  <p class="intro">
-    You've been selected to receive a blessing from ME
-    this Christmas. Consider yourself lucky.
+  <h1>Well, well, well...</h1>
+
+  <p>
+    WOWWW! You've been selected to receive
+    a blessing from ME on the occasion of Christmas.
+
+    <br><br>
+
+    YEAHHH, YOU'RE SO LUCKY I SEE 😭
+
+    <br><br>
+
+    Not everyone gets this privilege, you know.
   </p>
 
-  <button class="cta" onclick="showMessage()">
-    READ YOUR BLESSING
-  </button>
+  <button onclick="showScreen(3)">READ YOUR BLESSING →</button>
 
-  <div class="message" id="message">
-    WOWWW! Not everyone gets this privilege, you know. 😭
+  <footer>YOUR LUCK IS UNREAL.</footer>
+</section>
+
+
+<!-- SCREEN 3 -->
+
+<section class="screen" id="screen3">
+
+  <div class="small">THE FINAL PRESENT</div>
+
+  <h1>Merry Christmas!</h1>
+
+  <p>
+    May your days be peaceful,
+    your food be delicious,
+    and your life be full of good surprises.
+
     <br><br>
-    Anyway, I hope your Christmas is filled with happiness,
-    good memories and everything you've been wishing for.
+
+    Stay happy, stay healthy,
+    and never forget how lucky you are
+    to know me. 😭
+
     <br><br>
-    HAPPY CHRISTMAS, KIDDOOO! 🎄
-    <br><br>
+
     Now send me money. 💸
-  </div>
-
-</section>
-
-
-<section class="section">
-
-  <div class="eyebrow">A collection of nonsense</div>
-
-  <h2>The evidence.</h2>
-
-  <p class="intro">
-    Some random pictures. Don't ask questions.
   </p>
+
+  <h1 style="font-size:35px; margin-top:35px;">The Evidence.</h1>
+  <p>Some random pictures because why not.</p>
 
   <div class="gallery">
-
-    <img src="https://media.makeameme.org/created/give-me-5baab1.jpg?utm_source=chatgpt.com" alt="Money meme">
-
-    <img src="https://memezila.com/wp-content/Merry-christmas-everyone-cat-meme-8488.png?utm_source=chatgpt.com" alt="Christmas meme">
-
-    <img src="https://veryfunnypics.eu/wp-content/uploads/2016/12/funny-pictures-cat-sings-jingle-bells.jpg?utm_source=chatgpt.com" alt="Christmas cat">
-
-    <img src="https://crusadernews.com/wp-content/uploads/2018/12/christmas-tree-o-christmas-tree-your-ornaments-are-history-funny-merry-memes.png?utm_source=chatgpt.com" alt="Christmas tree meme">
-
+    <img src="https://media.makeameme.org/created/give-me-5baab1.jpg" alt="Christmas meme 1">
+    <img src="https://memezila.com/wp-content/Merry-christmas-everyone-cat-meme-8488.png" alt="Christmas meme 2">
+    <img src="https://veryfunnypics.eu/wp-content/uploads/2016/12/funny-pictures-cat-sings-jingle-bells.jpg" alt="Christmas meme 3">
+    <img src="https://crusadernews.com/wp-content/uploads/2018/12/christmas-tree-o-christmas-tree-your-ornaments-are-history-funny-merry-memes.png" alt="Christmas meme 4">
   </div>
 
-  <p class="caption">
+  <p style="margin-top:30px;">
     THAT'S IT. YOU CAN LEAVE NOW. 🫡
+    <br>
+    Hope you have a great Christmas!!
   </p>
 
+  <footer>MADE WITH QUESTIONABLE AMOUNTS OF EFFORT · 2026</footer>
+
 </section>
-
-
-<footer>
-  MADE WITH QUESTIONABLE AMOUNTS OF EFFORT · 2026
-</footer>
 
 
 <script>
-function reveal() {
-  document.getElementById("gift").scrollIntoView({
-    behavior: "smooth"
+function showScreen(number) {
+  document.querySelectorAll(".screen").forEach(screen => {
+    screen.classList.remove("active");
   });
+
+  document.getElementById("screen" + number).classList.add("active");
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-function showMessage() {
-  const msg = document.getElementById("message");
-  msg.style.display = "block";
-}
-
-for (let i = 0; i < 22; i++) {
+// Snowfall
+for (let i = 0; i < 35; i++) {
   const snow = document.createElement("div");
   snow.className = "snow";
-  snow.innerHTML = "✦";
+  snow.textContent = "❄";
   snow.style.left = Math.random() * 100 + "vw";
-  snow.style.animationDuration = (5 + Math.random() * 9) + "s";
+  snow.style.fontSize = (8 + Math.random() * 12) + "px";
+  snow.style.animationDuration = (6 + Math.random() * 10) + "s";
   snow.style.animationDelay = Math.random() * 8 + "s";
-  snow.style.fontSize = (5 + Math.random() * 8) + "px";
   document.body.appendChild(snow);
 }
 </script>
